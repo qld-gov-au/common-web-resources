@@ -66,9 +66,10 @@
               form = $('<form>').addClass('search-form').attr('novalidate', '')
 
           // Build Keywords Search input field
-          if (config.keywords) {
+          if (config.keywords?.enabled) {
             var kwFieldset = $('<fieldset>').attr('id', 'keywords-input')
-            var kwLabel = $('<label>').attr('for', 'keywords-filter').text('Keywords').addClass('qld-text-input-label')
+            var searchFieldLabel = config.keywordsFieldLabel ? config.keywordsFieldLabel : config.keywords?.label;
+            var kwLabel = $('<label>').attr('for', 'keywords-filter').text(searchFieldLabel).addClass('qld-text-input-label')
             var kwInput = $('<input>').addClass('form-control form-text search-keywords').attr({ id: 'keywords-filter', type: 'text' })
             kwFieldset.append(kwLabel, kwInput)
             form.append(kwFieldset)
@@ -1006,7 +1007,10 @@
 
   $.fn.searchTool.defaults = {
     title: 'Search',
-    keywords: true,
+    keywords: {
+      enabled: true,
+      label: 'Keywords'
+    },
     locationSearch: {
       enabled: false,
       label: 'Suburb or postcode',
