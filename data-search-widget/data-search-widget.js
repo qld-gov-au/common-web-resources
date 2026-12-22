@@ -625,23 +625,21 @@
 
                 filteredByRadius = await (async function () {
                   try {
-                    const response = await getLatLonCKAN(locationSuburb, locationPostcode);
+                    const response = await getLatLonCKANAll();
 
                     // Check if the response contains valid latitude and longitude
-                    if (response && response.lat && response.lon) {
-                      const lat = parseFloat(response.lat);
-                      const lon = parseFloat(response.lon);
+                    if (response && response.locationresults) {
+                      var searchCord = getCoordinates(response.locationresults, locationPostcode);
+                      const lat = parseFloat(searchCord.latitude);
+                      const lon = parseFloat(searchCord.longitude);
                       var cords;
                       var distance;
 
                       return filteredItemsExcLocation
                         .filter(function (item) {
                           if (!item.latitude || !item.longitude) {
-                            if (item.postcode) {
-                              cords = getLatLonCKAN(null, item.postcode);
-                              distance = haversineDistance([lat, lon], cords);
-                            } else if (item.suburb) {
-                              cords = getLatLonCKAN(item.postcode, null);
+                            if (item.postcode || item.suburb) {
+                              cords = getCoordinates(response.locationresults, item.postcode, item.suburb);
                               distance = haversineDistance([lat, lon], cords);
                             } else {
                               return false;
