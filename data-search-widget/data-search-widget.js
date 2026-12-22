@@ -630,8 +630,8 @@
                     // Check if the response contains valid latitude and longitude
                     if (response && response.locationresults) {
                       var searchCord = getCoordinates(response.locationresults, locationPostcode);
-                      const lat = parseFloat(searchCord.latitude);
-                      const lon = parseFloat(searchCord.longitude);
+                      const lat = parseFloat(searchCord.lat);
+                      const lon = parseFloat(searchCord.lon);
                       var cords;
                       var distance;
 
