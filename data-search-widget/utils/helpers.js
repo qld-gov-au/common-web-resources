@@ -108,7 +108,7 @@ function getCoordinates(locationJSON, postcode, suburb) {
   if (postcode)
     return { lat: locationJSON.find(item => item.postcode == postcode).latitude, lon: locationJSON.find(item => item.postcode == postcode).longitude };
   else
-    return { lat: locationJSON.find(item => item.locality.toLowerCase() == suburb.toLowerCase()).latitude, lon: locationJSON.find(item => item.locality == suburb).longitude };
+    return { lat: locationJSON.find(item => item.locality.toLowerCase() == suburb.toLowerCase()).latitude, lon: locationJSON.find(item => item.locality.toLowerCase() == suburb.toLowerCase()).longitude };
 }
 
 // Function to get lat lon of a given address using Nominatim Open Street Map API
