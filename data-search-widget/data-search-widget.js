@@ -625,21 +625,31 @@
 
                 filteredByRadius = await (async function () {
                   try {
-                    const response = await getLatLonCKAN(locationSuburb, locationPostcode);
+                    const response = await getLatLonCKANAll();
 
                     // Check if the response contains valid latitude and longitude
-                    if (response && response.lat && response.lon) {
-                      const lat = parseFloat(response.lat);
-                      const lon = parseFloat(response.lon);
+                    if (response && response.locationresults) {
+                      var searchCord = getCoordinates(response.locationresults, locationPostcode, locationSuburb);
+                      const lat = parseFloat(searchCord.lat);
+                      const lon = parseFloat(searchCord.lon);
+                      var cords;
+                      var distance;
 
                       return filteredItemsExcLocation
                         .filter(function (item) {
-                          if (!item.latitude || !item.longitude) return false;
-                          const itemLat = parseFloat(item.latitude);
-                          const itemLon = parseFloat(item.longitude);
+                          if (!item.latitude || !item.longitude) {
+                            if (item.postcode || item.suburb) {
+                              cords = getCoordinates(response.locationresults, item.postcode, item.suburb);
+                              distance = haversineDistance([lat, lon], cords);
+                            } else {
+                              return false;
+                            }
+                          } else {
+                            cords = [parseFloat(item.latitude), parseFloat(item.longitude)]
+                          }
 
                           // Calculate the distance using the haversine formula
-                          const distance = haversineDistance([lat, lon], [itemLat, itemLon]);
+                          distance = haversineDistance([lat, lon], cords);
 
                           item.distance = distance; // Add distance to item for sorting
                           return distance <= distanceRadius;

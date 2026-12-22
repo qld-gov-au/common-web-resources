@@ -52,6 +52,7 @@ async function getLatLonCKAN(suburb, postcode) {
     if (postcode) {
         filters.postcode = postcode.toUpperCase();
     }
+
     const apiUrl = `${urlDataQld}?resource_id=${resourceId}&filters=${JSON.stringify(filters)}&limit=1`;
     
     try {
@@ -74,7 +75,41 @@ async function getLatLonCKAN(suburb, postcode) {
     }
 }
 
+async function getLatLonCKANAll() {
+    const urlDataQld = 'https://www.data.qld.gov.au/api/3/action/datastore_search';
+    const resourceId = '53537486-245a-4e4a-b7cd-7b2bdacdd896';
+    let filters = {
+        state: 'QLD',
+    }
 
+    const apiUrl = `${urlDataQld}?resource_id=${resourceId}&filters=${JSON.stringify(filters)}&limit=4000`;
+
+    try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+            throw new Error('Response was not OK');
+        }
+
+        const data = await response.json();
+
+        if (data.result.records[0] === undefined || data.result.records.length === 0) {
+            console.error('No records found for the given suburb and postcode');
+            return null;
+        }
+        return { locationresults: data.result.records };
+    }
+    catch (error) {
+        console.error('Error fetching location:', error);
+        return null;
+    }
+}
+
+function getCoordinates(locationJSON, postcode, suburb) {
+  if (postcode)
+    return { lat: locationJSON.find(item => item.postcode == postcode).latitude, lon: locationJSON.find(item => item.postcode == postcode).longitude };
+  else
+    return { lat: locationJSON.find(item => item.locality.toLowerCase() == suburb.toLowerCase()).latitude, lon: locationJSON.find(item => item.locality.toLowerCase() == suburb.toLowerCase()).longitude };
+}
 
 // Function to get lat lon of a given address using Nominatim Open Street Map API
 async function getLatLon(locationSearch) {
