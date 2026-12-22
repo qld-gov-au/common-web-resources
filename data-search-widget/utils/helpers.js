@@ -40,20 +40,20 @@ function haversineDistance(coord1, coord2) {
  * @param {*} postcode 
  * @returns 
  */
-async function getLatLonCKAN(searchSuburb, searchPostcode, itemSuburb, itemPostcode) {
+async function getLatLonCKAN(suburb, postcode) {
     const urlDataQld = 'https://www.data.qld.gov.au/api/3/action/datastore_search';
     const resourceId = '53537486-245a-4e4a-b7cd-7b2bdacdd896';
     let filters = {
         state: 'QLD',
     }
-    if (searchSuburb) {
-        filters.locality = [ searchSuburb.toUpperCase(), itemSuburb.toUpperCase() ];
+    if (suburb) {
+        filters.locality = suburb.toUpperCase();
     }
-    if (searchPostcode) {
-        filters.postcode = [ searchPostcode.toUpperCase(), itemPostcode.toUpperCase() ];
+    if (postcode) {
+        filters.postcode = postcode.toUpperCase();
     }
 
-    const apiUrl = `${urlDataQld}?resource_id=${resourceId}&filters=${JSON.stringify(filters)}&limit=2`;
+    const apiUrl = `${urlDataQld}?resource_id=${resourceId}&filters=${JSON.stringify(filters)}&limit=1`;
     
     try {
         const response = await fetch(apiUrl);
@@ -67,9 +67,7 @@ async function getLatLonCKAN(searchSuburb, searchPostcode, itemSuburb, itemPostc
             console.error('No records found for the given suburb and postcode');
             return null;
         }
-        return { searchlat: data.result.records[0].latitude, searchlon: data.result.records[0].longitude,
-                 itemlat: data.result.records[1].latitude, itemlon: data.result.records[1].longitude
-         };
+        return { lat: data.result.records[0].latitude, lon: data.result.records[0].longitude };
     }
     catch (error) {
         console.error('Error fetching location:', error);
@@ -108,9 +106,9 @@ async function getLatLonCKANAll() {
 
 function getCoordinates(locationJSON, postcode, suburb) {
   if (postcode)
-    return locationJSON.find(item => item.postcode == postcode);
+    return { lat: locationJSON.find(item => item.postcode == postcode).latitude, lon: locationJSON.find(item => item.postcode == postcode).longitude };
   else
-    return locationJSON.find(item => item.locality == suburb);
+    return { lat: locationJSON.find(item => item.locality == suburb).latitude, lon: locationJSON.find(item => item.locality == suburb).longitude };
 }
 
 // Function to get lat lon of a given address using Nominatim Open Street Map API
