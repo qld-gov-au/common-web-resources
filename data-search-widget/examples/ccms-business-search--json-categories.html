@@ -167,6 +167,11 @@
                             return data
                         },
                         resultTemplate: {
+                            layout: {
+                                twoColumn: {
+                                    enabled: true
+                                }
+                            },
                             data: function (results) {
                                 return results.map(function (entry) {
                                     // Define and prepare markup for results.

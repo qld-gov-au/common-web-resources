@@ -464,7 +464,11 @@
           }
         },
         results: function () {
-          return $('<div>').addClass('results row row-cols-1 g-4')
+          var classList = 'results row row-cols-1 g-4';
+          if (config.resultTemplate.layout?.twoColumn?.enabled) {
+            classList += ' row-cols-md-2';
+          }
+          return $('<div>').addClass(classList)
         },
         pager: function () {
           return $('<nav>').addClass('pager').attr('role', 'navigation').attr('aria-label', 'Pagination Navigation');
@@ -1054,7 +1058,7 @@
         })
 
         var markup =
-          '<div class="card">' +
+          '<div class="card h-100">' +
           '<div class="card-body">' +
           '<p>The results template has not been created.</p>' +
           '<div class="card-title">Data</div>' +
