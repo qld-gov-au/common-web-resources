@@ -66,9 +66,9 @@
               form = $('<form>').addClass('search-form').attr('novalidate', '')
 
           // Build Keywords Search input field
-          if (config.keywords?.enabled) {
+          if (config.keywordsTextInput?.enabled) {
             var kwFieldset = $('<fieldset>').attr('id', 'keywords-input')
-            var searchFieldLabel = config.keywordsFieldLabel ? config.keywordsFieldLabel : config.keywords?.label;
+            var searchFieldLabel = config.keywordsTextInput.label ? config.keywordsTextInput.label : config.keywords?.label;
             var kwLabel = $('<label>').attr('for', 'keywords-filter').text(searchFieldLabel).addClass('qld-text-input-label')
             var kwInput = $('<input>').addClass('form-control form-text search-keywords').attr({ id: 'keywords-filter', type: 'text' })
             kwFieldset.append(kwLabel, kwInput)
@@ -678,7 +678,7 @@
                 keywords = new RegExp(keywords, 'i')
               }
               results = filteredItems.filter(function (item) {
-                var searchFields = $.map(config.keywordFields, function (field) {
+                var searchFields = $.map(config.keywordsTextInput.keywordFields, function (field) {
                   field = searchTool.helpers.sanitise(field);
                   return item[field]
                 }).join(' ')
@@ -1007,7 +1007,7 @@
 
   $.fn.searchTool.defaults = {
     title: 'Search',
-    keywords: {
+    keywordsTextInput: {
       enabled: true,
       label: 'Keywords'
     },

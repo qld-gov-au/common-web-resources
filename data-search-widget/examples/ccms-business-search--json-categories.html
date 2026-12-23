@@ -95,18 +95,21 @@
                             url: 'https://www.data.qld.gov.au/api/3/action/datastore_search?resource_id=33159533-c2ee-4e11-902d-e2d250e2c84c&limit=9000',
                             results: 'result.records',
                         }],
-                        maps: false,
-                        keywordsFieldLabel: 'Custom label',
-                        keywordFields: [
-                            'outletName',
-                            'businessCategory',
-                            'discount',
-                            'telephoneNumber',
-                            'website',
-                            'outletAddress',
-                            'outletSuburb',
-                            'outletPostcode',
-                        ],
+                        maps: true,
+                        keywordsTextInput: {
+                            enabled: false,
+                            label: 'Custom label',
+                            keywordFields: [
+                                'outletName',
+                                'businessCategory',
+                                'discount',
+                                'telephoneNumber',
+                                'website',
+                                'outletAddress',
+                                'outletSuburb',
+                                'outletPostcode',
+                            ]
+                        },
                         sortFields: ['outletName'],
                         pagination: {
                             pageSize: 30
